@@ -181,7 +181,7 @@ Docker Hub for a list of all the supported tags.
 
 | Mount point | Purpose |
 | ----------- | ------- |
-| /home/cisa/shared | Output |
+| /home/cisa/shared | Output directory.  Note that this directory and any existing contents must belong to UID/GID 2048. |
 
 ## Ports ##
 
