@@ -12,9 +12,6 @@ echo Saver finished
 # Don't delete saving_complete here since trustymail_reporter may be
 # using it too.
 
-# Because HHS/NASA reports are large, we need to increase buffer size (LaTeX)
-sed -i 's/buf_size = 200000/buf_size = 1000000/' /usr/share/texmf/web2c/texmf.cnf
-
 echo Creating reporting folders...
 mkdir -p $SHARED_DIR/artifacts/reporting/pshtt_reports
 

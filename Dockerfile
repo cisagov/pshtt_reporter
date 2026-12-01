@@ -121,6 +121,10 @@ RUN apt update --quiet --quiet \
 # Setup texlive latex stuff.
 RUN tlmgr init-usertree
 
+# Because HHS/NASA reports are large, we need to increase buffer size (LaTeX)
+RUN sed --in-place 's/buf_size = 200000/buf_size = 1000000/' \
+    /usr/share/texmf/web2c/texmf.cnf
+
 ###
 # Copy in the Python virtual environment created in compile-stage, symlink the
 # Python binary in the venv to the system-wide Python, and add the venv to the PATH.
