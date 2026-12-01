@@ -135,7 +135,7 @@ RUN sed --in-place 's/buf_size = 200000/buf_size = 1000000/' \
 # ln to remove the existing file and the -s instructs ln to create a symbolic link.
 ###
 COPY --from=compile-stage --chown=${CISA_USER}:${CISA_GROUP} ${VIRTUAL_ENV} ${VIRTUAL_ENV}
-RUN ln -fs "$(command -v python3)" "${VIRTUAL_ENV}"/bin/python3
+RUN ln --force --symbolic "$(command -v python3)" "${VIRTUAL_ENV}"/bin/python3
 ENV PATH="${VIRTUAL_ENV}/bin:$PATH"
 
 ###
