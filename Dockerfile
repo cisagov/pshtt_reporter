@@ -64,7 +64,7 @@ LABEL org.opencontainers.image.vendor="Cybersecurity and Infrastructure Security
 ###
 # Unprivileged user setup variables
 ###
-ARG CISA_UID=421
+ARG CISA_UID=2048
 ARG CISA_GID=${CISA_UID}
 ARG CISA_USER="cisa"
 ENV CISA_GROUP=${CISA_USER}
@@ -121,6 +121,10 @@ RUN apt update --quiet --quiet \
 # Setup texlive latex stuff.
 RUN tlmgr init-usertree
 
+# Because HHS/NASA reports are large, we need to increase buffer size (LaTeX)
+RUN sed --in-place 's/buf_size = 200000/buf_size = 1000000/' \
+    /usr/share/texmf/web2c/texmf.cnf
+
 ###
 # Copy in the Python virtual environment created in compile-stage, symlink the
 # Python binary in the venv to the system-wide Python, and add the venv to the PATH.
@@ -131,7 +135,7 @@ RUN tlmgr init-usertree
 # ln to remove the existing file and the -s instructs ln to create a symbolic link.
 ###
 COPY --from=compile-stage --chown=${CISA_USER}:${CISA_GROUP} ${VIRTUAL_ENV} ${VIRTUAL_ENV}
-RUN ln -fs "$(command -v python3)" "${VIRTUAL_ENV}"/bin/python3
+RUN ln --force --symbolic "$(command -v python3)" "${VIRTUAL_ENV}"/bin/python3
 ENV PATH="${VIRTUAL_ENV}/bin:$PATH"
 
 ###
@@ -151,9 +155,22 @@ COPY src ${CISA_HOME}
 RUN chown --recursive ${CISA_USER}:${CISA_GROUP} ${CISA_HOME}
 
 ###
-# Prepare to run
+# Prepare fonts
 ###
-# Right now we need to run as root for the font stuff
-# USER ${CISA_USER}:${CISA_GROUP}
+RUN mv ${CISA_HOME}/fonts/* /usr/share/fonts/truetype/ \
+    && fc-cache --force && rmdir ${CISA_HOME}/fonts
+
+###
+# Prepare to run
+#
+# Pre-create ${CISA_HOME}/shared with the correct ownership so that the
+# entrypoint can create files there without running as root.  Note that
+# when a host directory is bind mounted over ${CISA_HOME}/shared it masks
+# this directory, so the host directory must itself be writable by UID
+# ${CISA_UID} as described in the README.
+###
+RUN mkdir --parents ${CISA_HOME}/shared \
+    && chown ${CISA_USER}:${CISA_GROUP} ${CISA_HOME}/shared
 WORKDIR ${CISA_HOME}
+USER ${CISA_USER}:${CISA_GROUP}
 ENTRYPOINT ["./report.sh"]
