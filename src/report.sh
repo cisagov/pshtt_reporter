@@ -28,7 +28,7 @@ $HOME_DIR/report/create_all_reports.py
 
 # Wait for the trustworthy email reporting to finish
 echo Waiting for trustworthy email reporting
-while [ "$(redis-cli --host redis get trustymail_reporting_complete)" != "true" ]; do
+while [ "$(redis-cli -h redis get trustymail_reporting_complete)" != "true" ]; do
   sleep 5
 done
 echo Trustworthy email reporting finished
@@ -44,7 +44,7 @@ rm --force --recursive $SHARED_DIR/archive/latest
 mv $SHARED_DIR/artifacts_"$TODAY" $SHARED_DIR/archive/latest
 
 # No longer needed
-redis-cli --host redis del saving_complete trustymail_reporting_complete
+redis-cli -h redis del saving_complete trustymail_reporting_complete
 
 # This is the end of the line, so tell redis to shutdown
-redis-cli --host redis shutdown
+redis-cli -h redis shutdown
