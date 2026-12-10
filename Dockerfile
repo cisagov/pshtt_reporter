@@ -169,8 +169,7 @@ RUN mv ${CISA_HOME}/fonts/* /usr/share/fonts/truetype/ \
 # this directory, so the host directory must itself be writable by UID
 # ${CISA_UID} as described in the README.
 ###
-RUN mkdir --parents ${CISA_HOME}/shared \
-    && chown ${CISA_USER}:${CISA_GROUP} ${CISA_HOME}/shared
 WORKDIR ${CISA_HOME}
 USER ${CISA_USER}:${CISA_GROUP}
+RUN mkdir ${CISA_HOME}/shared
 ENTRYPOINT ["./report.sh"]
