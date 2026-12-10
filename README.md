@@ -30,7 +30,7 @@ expects the secrets in a different location.
 To run the `cisagov/pshtt_reporter` image via Docker:
 
 ```console
-docker run cisagov/pshtt_reporter:2.0.0-rc.3
+docker run cisagov/pshtt_reporter:2.0.0-rc.4
 ```
 
 ### Running with Docker Compose ###
@@ -43,7 +43,7 @@ docker run cisagov/pshtt_reporter:2.0.0-rc.3
 
     services:
       pshtt_reporter:
-        image: cisagov/pshtt_reporter:2.0.0-rc.3
+        image: cisagov/pshtt_reporter:2.0.0-rc.4
         volumes:
           - type: bind
             source: <your_log_dir>
@@ -89,7 +89,7 @@ environment variables.  See the
 
     services:
       pshtt_reporter:
-        image: cisagov/pshtt_reporter:2.0.0-rc.3
+        image: cisagov/pshtt_reporter:2.0.0-rc.4
         volumes:
           - type: bind
             source: <your_log_dir>
@@ -126,7 +126,7 @@ environment variables.  See the
 1. Pull the new image:
 
     ```console
-    docker pull cisagov/pshtt_reporter:2.0.0-rc.3
+    docker pull cisagov/pshtt_reporter:2.0.0-rc.4
     ```
 
 1. Recreate and run the container by following the [previous instructions](#running-with-docker).
@@ -162,11 +162,11 @@ and then update dependencies as you would above.
 The images of this container are tagged with [semantic
 versions](https://semver.org) of the underlying example project that they
 containerize.  It is recommended that most users use a version tag (e.g.
-`:2.0.0-rc.3`).
+`:2.0.0-rc.4`).
 
 | Image:tag | Description |
 | --------- | ----------- |
-| `cisagov/pshtt_reporter:2.0.0-rc.3` | An exact release version. |
+| `cisagov/pshtt_reporter:2.0.0-rc.4` | An exact release version. |
 | `cisagov/pshtt_reporter:2.0` | The most recent release matching the major and minor version numbers. |
 | `cisagov/pshtt_reporter:2` | The most recent release matching the major version number. |
 | `cisagov/pshtt_reporter:edge` | The most recent image built from a merge into the `develop` branch of this repository. |
@@ -234,7 +234,7 @@ Build the image locally using this git repository as the [build context](https:/
 
 ```console
 docker build \
-  --tag cisagov/pshtt_reporter:2.0.0-rc.3 \
+  --tag cisagov/pshtt_reporter:2.0.0-rc.4 \
   https://github.com/cisagov/pshtt_reporter.git#develop
 ```
 
@@ -265,7 +265,7 @@ Docker:
       --file Dockerfile-x \
       --platform linux/amd64 \
       --output type=docker \
-      --tag cisagov/pshtt_reporter:2.0.0-rc.3 .
+      --tag cisagov/pshtt_reporter:2.0.0-rc.4 .
     ```
 
 ## Contributing ##
